@@ -2073,6 +2073,7 @@ struct UfsWindowOps {
   }
   IOReturn verify (uint64_t index, const void *data, size_t length) {
 #if defined(NATIVE_VERIFIED_BLOCK) && NATIVE_VERIFIED_BLOCK
+    if (!view || !view->hashes || !view->block_count) return kIOReturnSuccess;   // noverify window: no policy view
     uint64_t t0 = timerTicks ();
     int status = vr_verify_block (view, index, data, length, &vr_xnu_crypto);
     __atomic_fetch_add (&native_ufs_verify_ticks, timerTicks () - t0, __ATOMIC_RELAXED);
